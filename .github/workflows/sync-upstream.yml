@@ -63,7 +63,7 @@ jobs:
         if: steps.sync.outcome == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy-worker.yml --repo "${{ github.repository }}" --ref main
+        run: gh workflow run deploy-patched.yml --repo "${{ github.repository }}" --ref main
 
       - name: Sync failure guidance
         if: failure() && steps.sync.outcome == 'failure'
